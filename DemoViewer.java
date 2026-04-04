@@ -6,6 +6,8 @@ import java.awt.image.BufferedImage;
 
 public class DemoViewer {
 
+    final static String filePath = "";
+
     public static void main(String[] args) {
         JFrame frame = new JFrame();
         Container pane = frame.getContentPane();
@@ -22,30 +24,12 @@ public class DemoViewer {
         // panel to display render results
         JPanel renderPanel = new JPanel() {
                 public void paintComponent(Graphics g) {
+                    
                     Graphics2D g2 = (Graphics2D) g;
                     g2.setColor(Color.BLACK);
                     g2.fillRect(0, 0, getWidth(), getHeight());
 
-                    List<Triangle> tris = new ArrayList<>();
-                    tris.add(new Triangle(new Vertex(100, 100, 100),
-                        new Vertex(-100, -100, 100),
-                        new Vertex(-100, 100, -100),
-                        Color.WHITE));
-                    tris.add(new Triangle(new Vertex(100, 100, 100),
-                        new Vertex(-100, -100, 100),
-                        new Vertex(100, -100, -100),
-                        Color.RED));
-                    tris.add(new Triangle(new Vertex(-100, 100, -100),
-                        new Vertex(100, -100, -100),
-                        new Vertex(100, 100, 100),
-                        Color.GREEN));
-                    tris.add(new Triangle(new Vertex(-100, 100, -100),
-                        new Vertex(100, -100, -100),
-                        new Vertex(-100, -100, 100),
-                        Color.BLUE));
-                    for (int i = 0; i < 2; i++) {
-                        tris = inflate(tris);
-                    }
+                    List<Triangle> tris = Importer.importOBJ(filePath, Color.WHITE);
 
                     double heading = Math.toRadians(headingSlider.getValue());
                     Matrix3 headingTransform = new Matrix3(new double[] {
